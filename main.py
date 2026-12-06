@@ -38,6 +38,8 @@ def gate(text: str) -> str:
         raise SystemExit("entry must not carry surrounding white space")
     if "\n" in text or "\r" in text:
         raise SystemExit("entry must be a single line")
+    if any(ord(ch) < 0x20 for ch in text):
+        raise SystemExit("entry must not contain control characters")
     if len(text) > MAX_CHARS:
         raise SystemExit(
             f"entry is {len(text)} characters, over the {MAX_CHARS} cap"
